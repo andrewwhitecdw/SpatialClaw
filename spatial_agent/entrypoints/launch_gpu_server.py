@@ -199,7 +199,8 @@ async def _read_request_body(request) -> bytes:
     content_length = request.headers.get("content-length")
     if content_length is not None:
         try:
-            if int(content_length) > MAX_REQUEST_BYTES:
+            content_length_int = int(content_length)
+            if content_length_int < 0 or content_length_int > MAX_REQUEST_BYTES:
                 raise _RequestTooLarge("Request body is too large")
         except ValueError as exc:
             raise RPCProtocolError("Invalid Content-Length header") from exc
