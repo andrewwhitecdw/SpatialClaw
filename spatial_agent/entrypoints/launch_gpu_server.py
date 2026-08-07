@@ -353,18 +353,37 @@ def _load_models(tools: list, backend: str) -> Dict[str, Any]:
 # Main
 # ---------------------------------------------------------------------------
 
-def main():
+def _positive_int(value):
+    ivalue = int(value)
+    if ivalue <= 0:
+        raise argparse.ArgumentTypeError(f"{value!r} must be a positive integer")
+    return ivalue
+
+
+def _non_negative_int(value):
+    ivalue = int(value)
+    if ivalue < 0:
+        raise argparse.ArgumentTypeError(f"{value!r} must be a non-negative integer")
+    return ivalue
+
+
+def _build_parser():
     parser = argparse.ArgumentParser(description="Standalone GPU server")
-    parser.add_argument("--num_gpus", type=int, default=1)
+    parser.add_argument("--num_gpus", type=_positive_int, default=1)
     parser.add_argument("--reconstruct_backend", type=str, default="da3",
                         choices=["pi3", "da3", "mapanything"])
-    parser.add_argument("--http_port", type=int, default=0,
+    parser.add_argument("--http_port", type=_non_negative_int, default=0,
                         help="0 = auto-select")
     parser.add_argument(
         "--host",
         default="127.0.0.1",
         help="HTTP bind address (default: 127.0.0.1)",
     )
+    return parser
+
+
+def main():
+    parser = _build_parser()
     args = parser.parse_args()
 
     uid = uuid.uuid4().hex[:8]
