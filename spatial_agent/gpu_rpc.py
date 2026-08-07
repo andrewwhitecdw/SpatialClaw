@@ -303,7 +303,7 @@ def decode_response(body: bytes) -> Any:
             raise RPCProtocolError("Response error fields must be strings")
         error_types = {
             "AssertionError": AssertionError,
-            "RPCProtocolError": ValueError,
+            "RPCProtocolError": RPCProtocolError,
             "ValueError": ValueError,
             "TypeError": TypeError,
         }
