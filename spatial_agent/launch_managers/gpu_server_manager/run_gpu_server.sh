@@ -23,6 +23,10 @@ export PYTHONUNBUFFERED=1
 
 # Step 1: Activate spatialagent conda env (has all GPU tool dependencies: sam3, iopath, etc.)
 CONDA_BASE="$(conda info --base 2>/dev/null)"
+if [ -z "$CONDA_BASE" ]; then
+    echo "ERROR: conda is not available; cannot activate spatialagent environment" >&2
+    exit 1
+fi
 source "$CONDA_BASE/etc/profile.d/conda.sh"
 conda activate spatialagent
 echo "Conda env: $(conda info --envs | grep '*' | awk '{print $1}')"
