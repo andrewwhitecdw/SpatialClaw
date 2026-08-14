@@ -32,7 +32,12 @@ echo "Python: $(which python)"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 GCA_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 THIRD_PARTY="${GCA_ROOT}/tools/third_party"
-export PYTHONPATH="${THIRD_PARTY}/sam3:${THIRD_PARTY}/Pi3:${THIRD_PARTY}/Depth-Anything-3/src:${THIRD_PARTY}/map-anything:${PYTHONPATH:-}"
+THIRD_PARTY_PATHS="${THIRD_PARTY}/sam3:${THIRD_PARTY}/Pi3:${THIRD_PARTY}/Depth-Anything-3/src:${THIRD_PARTY}/map-anything"
+if [ -n "$PYTHONPATH" ]; then
+    export PYTHONPATH="${THIRD_PARTY_PATHS}:${PYTHONPATH}"
+else
+    export PYTHONPATH="${THIRD_PARTY_PATHS}"
+fi
 
 # Step 2: Launch GPU tools with HTTP API (models loaded directly, no Ray)
 echo "Loading GPU models..."
