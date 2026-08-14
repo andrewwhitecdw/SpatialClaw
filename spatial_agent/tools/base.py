@@ -73,7 +73,10 @@ def _deployment_to_tool(deployment_name: str) -> Optional[str]:
     if not deployment_name:
         return None
     prefix = "spatial_"
-    return deployment_name[len(prefix):] if deployment_name.startswith(prefix) else deployment_name
+    if deployment_name.startswith(prefix):
+        suffix = deployment_name[len(prefix):]
+        return suffix or None
+    return deployment_name
 
 
 def _find_alive_server_connection(
